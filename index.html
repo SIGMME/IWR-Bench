@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>IWR-Bench</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://kit.fontawesome.com/f8ddf9854a.js" crossorigin="anonymous"></script>
+  <meta charset="utf-8">
+  <meta name="description"
+    content="IWR-Bench: Can LVLMs reconstruct interactive webpage from a user interaction video?">
+  <meta name="keywords"
+    content="IWRBench, LMM, LMM Evaluation, Vision Language Model, Large Language Model, Large Multimodal Model, artificial intelligence, AI, AGI, artificial general intelligence">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title> IWR-Bench: Can LVLMs reconstruct interactive webpage from a user interaction video?</title>
+
+  <link rel="icon" href="./static/images/iwrbench_logo_nobg.png">
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.0/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/leaderboard.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <script src="https://kit.fontawesome.com/fff5b27ec1.js" crossorigin="anonymous"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+  <script src="./static/js/leaderboard.js" defer></script>
+</head>
+
+<body>
+
+  <nav class="navbar" role="navigation" aria-label="main navigation">
+    <div class="navbar-brand">
+      <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </a>
+    </div>
+    <div class="navbar-menu">
+      <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link">
+            More Research
+          </a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="https://github.com/L-O-I/RRVF">
+              <b>Learning Only with Images</b> <span
+                style="font-size:18px; display: inline; margin-left: 5px;">🔥</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="subtitle is-3 publication-subtitle is-bold">
+              <img src="static/images/iwrbench_logo_nobg.png" style="width:1em;vertical-align: middle" alt="Logo" />
+              IWR-Bench: Can LVLMs reconstruct interactive webpage from a user interaction video?
+            </h1>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><b>IWR-Bench Team</b></span>
+            </div>
+            <br>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">*Yang Chen,</span>
+              <span class="author-block">Minghao Liu,</span>
+              <span class="author-block">
+                <a href="" style="text-decoration: none; color: inherit;">*Yufan Shen†</a>,
+              </span>
+              <span class="author-block">Yunwen Li, </span>
+              <span class="author-block">Tianyuan Huang,</span>
+              <span class="author-block">Xinyu Fang,</span>
+              <span class="author-block">Tianyu Zheng,</span>
+              <span class="author-block">Wenxuan Huang,</span>
+              <span class="author-block">Cheng Yang,</span>
+              <span class="author-block">Daocheng Fu,</span>
+              <span class="author-block">Jianbiao Mei,</span>
+              <span class="author-block">Rong Wu,</span>
+              <span class="author-block">Yunfei Zhao,</span>
+              <span class="author-block">Licheng Wen,</span>
+              <span class="author-block">Xuemeng Yang,</span>
+              <span class="author-block">Song Mao,</span>
+              <span class="author-block">Qunshu Lin,</span>
+              <span class="author-block">Zhi Yu,</span>
+              <span class="author-block">Yongliang Shen,</span>
+              <span class="author-block">Yu Qiao,</span>
+              <span class="author-block">
+                <a href="" style="text-decoration: none; color: inherit;">*Botian Shi†</a>
+              </span>
+            </div>
+
+            <br>
+            <div class="is-size-5 publication-authors">
+              <!-- <span class="author-block">*Core Contributors</span><br> -->
+              <span class="author-block">*Please contact:</span>
+              <span class="author-block"><a href="mailto:shenyfzju@gmail.com">zjucheny@gmail.com</a>,</span>
+              <span class="author-block"><a href="mailto:shenyfzju@gmail.com">shenyfzju@gmail.com</a>,</span>
+              <span class="author-block"><a href="mailto:shibotian@pjlab.org.cn">shibotian@pjlab.org.cn</a></span>
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links" style="justify-content: space-evenly;">
+                <span class="link-block">
+                  <a href="https://arxiv.org/abs/2509.24709" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                    </span>
+                    <span>arXiv</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://huggingface.co/datasets/IWR-Bench/IWR-Bench"
+                    class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon" style="font-size:18px">🤗</span>
+                    <span>IWRBench</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://github.com/L-O-I/IWR-Bench"
+                    class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fab fa-github"></i>
+                    </span>
+                    <span>Code</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="#leaderboard" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon has-text-white">
+                      <i class="fa-solid fa-trophy"></i>
+                    </span>
+                    <span>Leaderboard</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="#examples" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon has-text-white">
+                      <i class="fa-solid fa-book"></i>
+                    </span>
+                    <span>Examples</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section">
+    <div class="container" style="margin-bottom: 1vh;">
+      <!-- News -->
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">🔔News</h2>
+          <div class="content has-text-justified">
+            <p>
+              <b>[2025-10]: IWR-Bench paper is released! Check out our work on <a
+                  href="https://arxiv.org/abs/2509.24709">arXiv</a>.
+                🚀</b>
+            </p>
+            <p>
+              <b>[2025-10]: We've open-sourced the benchmark data and evaluation code. Find them on our <a
+                  href="https://github.com/L-O-I/IWR-Bench">GitHub</a>!</b>
+            </p>
+          </div>
+
+          <!-- Introduction -->
+          <br>
+          <h2 class="title is-3">Introduction</h2>
+          <div class="content has-text-justified">
+            <p>
+              Current webpage-to-code benchmarks primarily focus on static screenshot-to-code tasks, overlooking the
+              dynamic interactions fundamental to real-world web applications. To address this gap, we introduce
+              <strong>IWR-Bench</strong>, a novel benchmark for evaluating the ability of Large Vision-Language Models
+              (LVLMs) to perform interactive webpage reconstruction from video.
+            </p>
+            <p>
+              IWR-Bench comprises 113 meticulously curated tasks from 100 real-world websites, featuring diverse
+              interaction complexities (e.g., web games), visual styles, and domains. To align with standard web
+              development practices, each task provides the model with not only a user interaction video but also the
+              complete set of crawled static assets. This setup challenges models on two fronts: comprehensive
+              multi-modal reasoning to infer interaction logic, and advanced code generation to translate this logic
+              into functional code.
+            </p>
+            <p>
+              Our experiments on 28 leading LVLMs reveal a significant challenge: the best model achieves an overall
+              score of only 36.35%. We found that functional correctness (24.39% IFS) lags far behind visual fidelity
+              (64.25% VFS). These results highlight critical limitations in current models' ability to reason about
+              temporal dynamics and synthesize event-driven logic, establishing IWR-Bench as a challenging new frontier
+              for vision-language research.
+            </p>
+            <br />
+            <!-- It's better to use a more representative image from your paper, like the main results chart (Figure 1) -->
+            <img src="static/images/result.png" alt="IWR-Bench Model Performance" width="100%">
+            <figcaption class="has-text-centered">Performance of representative models on IWR-Bench.</figcaption>
+            <br>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DATASET SECTION -->
+  <section class="hero is-light is-small">
+    <div class="hero-body has-text-centered">
+      <h1 class="title is-1">
+        <img src="static/images/iwrbench_logo_nobg.png" alt="Logo"
+          style="height: 60px; vertical-align: middle; margin-right: 20px;" />
+        <span class="">IWR-BENCH</span>
+      </h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <!-- Overview -->
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Overview</h2>
+          <div class="content has-text-justified">
+            <p>
+              We are excited to introduce <strong>IWR-Bench</strong>, a powerful benchmark for a new task we've
+              formalized: <strong>Interactive Webpage Reconstruction (IWR)</strong>. The goal of IWR is to recreate a
+              fully functional webpage from a video of a user interacting with it.
+            </p>
+            <p>
+              Our benchmark is meticulously designed to cover a wide spectrum of challenges, with tasks categorized by
+              <strong>application domain</strong>, <strong>visual complexity</strong>, and <strong>interaction
+                logic</strong>. To mirror a real-world scenario, each task provides the model with an interaction video
+              and the webpage's original static assets. We then evaluate the reconstructed page's functionality using an
+              automated <strong>"agent-as-a-judge"</strong> that programmatically executes a sequence of actions.
+              Performance is quantified by two holistic metrics: the <strong>Interactive Functionality Score
+                (IFS)</strong>, assessing operational and logical correctness, and the <strong>Visual Fidelity Score
+                (VFS)</strong>, which measures visual accuracy from pixel details to the overall layout.
+            </p>
+            <br />
+            <img src="static/images/overview.png" alt="IWR-Bench Overview" class="center">
+            <figcaption class="has-text-centered">Overview of the IWR-Bench task and evaluation. The inputs to the model
+              are (a) a
+              user interaction video and (b) composite images of all static assets sniffed from the webpage. The
+              evaluation employs an agent-as-judge framework, where an automated agent
+              assesses the rendered page’s interactivity by executing (c) a ground-truth action sequence and its
+              visual fidelity through screenshot comparison.
+            </figcaption>
+            <br>
+          </div>
+        </div>
+      </div>
+      <!-- Statistics -->
+      <div class="columns is-centered has-text-centered m-6">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Tasks</h2>
+          <div class="content has-text-centered">
+            <img src="static/images/taxonomy.png" alt="taxonomy" class="center" width="100%">
+            <figcaption class="has-text-centered">An overview of the IWR-Bench taxonomy, which organizes tasks along
+              three orthogonal
+              axes: Domain, Visual Complexity, and Interaction Logic.</figcaption>
+          </div>
+        </div>
+      </div>
+      <!-- Comparisons with Existing Benchmarks -->
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Comparisons with Existing Benchmarks</h2>
+          <div class="content has-text-justified">
+            <p>
+              IWR-Bench addresses a critical gap between existing webpage reconstruction and video understanding
+              benchmarks. Previous webpage benchmarks are either limited to <strong>static image-to-code tasks</strong>
+              (like Pix2Code and WebSight) or model interactions as <strong>stateless, single-step events</strong>
+              without providing the necessary static assets for a realistic build (like Interaction2Code). Conversely,
+              general video understanding benchmarks (e.g., MVBench) focus on comprehension tasks like Video QA, not
+              code generation.
+            </p>
+            <p>
+              In contrast, IWR-Bench is the first to use <strong>videos of stateful, full-trajectory workflows</strong>
+              from live websites, provide all required assets, and employ a robust agent-based protocol to evaluate true
+              interactive correctness.
+            </p>
+            <!-- Replace the placeholder image with a screenshot of Table 2 from your paper -->
+            <div class="content has-text-centered">
+              <img src="static/images/compare_with_other_bench.png" alt="Comparison with other benchmarks"
+                class="center" width="100%">
+              <figcaption class="has-text-centered">Comparison of IWR-Bench with existing benchmarks. IWR-Bench is
+                unique in its sourcing
+                from live websites, video-based tasks, comprehensive interactive evaluation, and provision of static
+                assets to create a realistic reconstruction task.</figcaption>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+      <!-- Statistics -->
+      <!-- <div class="columns is-centered m-6">
+      <div class="column is-full has-text-centered content">
+        <h2 class="title is-3">Statistics</h2>
+        <div class="carousel results-carousel">
+          <div class="box m-5">
+            <div class="content has-text-centered">
+              <img src="static/images/taxonomy.png" alt="IWR-Bench Taxonomy" width="70%" />
+              <p>Our taxonomy organizes tasks along three axes: Domain, Visual Complexity, and Interaction Logic.</p>
+            </div>
+          </div>
+          <div class="box m-5">
+            <div class="content has-text-centered">
+              <img src="static/images/statistics.png" alt="IWR-Bench Statistics" width="80%" />
+              <p>Key statistics of the IWR-Bench benchmark, featuring 113 videos and over 1,000 evaluation actions.
+              </p>
+            </div>
+          </div>
+          <div class="box m-5">
+            <div class="content has-text-centered">
+              <img src="static/images/construction.png" alt="IWR-Bench Construction" width="80%" />
+              <p>The overview of Benchmark construction.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div> -->
+  </section>
+
+  <!-- RESULTS SECTION -->
+  <section class="hero is-light is-small">
+    <div class="hero-body has-text-centered">
+      <h1 class="title is-1" id="leaderboard">Leaderboard</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="columns is-centered m-4">
+        <div class="column is-full has-text-centered content">
+          <!-- <h2 class="title is-3" id="leaderboard">Leaderboard</h2> -->
+          <div class="content has-text-justified">
+            <p>
+              We evaluated a diverse set of 28 leading Large Vision-Language Models (LVLMs), including both proprietary
+              and open-source models. For each task, models are provided with the user interaction video and a composite
+              image of all static assets. Their goal is to generate a single, self-contained HTML file that replicates
+              the observed webpage's appearance and functionality. Our evaluation is conducted under a zero-shot setting
+              to assess the models' core capabilities without any task-specific fine-tuning.
+            </p>
+          </div>
+          <div class="model-labels-container">
+            <!-- "Reasoning-Enhanced" label removed -->
+            <span class="leaderboard-label open_source">Open-Source</span>
+            <span class="leaderboard-label proprietary">Proprietary</span>
+          </div>
+          <br>
+          <div class="content has-text-centered">
+            <p>
+              Click on the column headers to sort the table.
+            </p>
+          </div>
+          <div class="leaderboard-container">
+            <div class="content has-text-right is-size-7 has-text-grey">
+              <p>Last updated: September 24, 2025</p>
+            </div>
+            <div class="table-wrapper">
+              <!-- 'is-striped' class removed from table -->
+              <table class="table is-bordered is-narrow is-hoverable is-fullwidth" id="iwr-table">
+                <thead>
+                  <!-- Table headers have been reordered -->
+                  <tr>
+                    <th class="sortable clickable" data-sort-key="name" data-sort-type="string">Model Name</th>
+                    <th class="sortable clickable" data-sort-key="date" data-sort-type="string">Date</th>
+                    <th class="sortable clickable" data-sort-key="lowLevelVisual" data-sort-type="number">Low-level
+                      Visual</th>
+                    <th class="sortable clickable" data-sort-key="highLevelVisual" data-sort-type="number">High-level
+                      Visual</th>
+                    <th class="sortable clickable" data-sort-key="vfs" data-sort-type="number">VFS</th>
+                    <th class="sortable clickable" data-sort-key="ifs" data-sort-type="number">IFS</th>
+                    <th class="sortable clickable" data-sort-key="finalScore" data-sort-type="number">Final Score</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Table content will be populated by js/leaderboard.js -->
+                </tbody>
+              </table>
+              <p class="test-desc has-text-justified"> Main evaluation results on IWR-Bench. The thinking model is
+                <u>underlined</u>. IFS: Interactive Functionality Score, VFS: Visual Fidelity Score.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <h2 class="title is-3 has-text-centered">BibTeX</h2>
+      <pre><code>
+      @misc{chen2025iwrbenchlvlmsreconstructinteractive,
+            title={IWR-Bench: Can LVLMs reconstruct interactive webpage from a user interaction video?}, 
+            author={Yang Chen and Minghao Liu and Yufan Shen and Yunwen Li and Tianyuan Huang and Xinyu Fang and Tianyu Zheng and Wenxuan Huang and Cheng Yang and Daocheng Fu and Jianbiao Mei and Rong Wu and Yunfei Zhao and Licheng Wen and Xuemeng Yang and Song Mao and Qunshu Lin and Zhi Yu and Yongliang Shen and Yu Qiao and Botian Shi},
+            year={2025},
+            eprint={2509.24709},
+            archivePrefix={arXiv},
+            primaryClass={cs.CV},
+            url={https://arxiv.org/abs/2509.24709}, 
+      }
+    </code></pre>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This website is website adapted from <a href="https://mmmu-benchmark.github.io/">MMMU</a>, <a
+              href="https://nerfies.github.io/">Nerfies</a> and <a href="https://mathvista.github.io/">MathVista</a>,
+            licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+              Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>
