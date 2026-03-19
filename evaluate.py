@@ -112,8 +112,8 @@ async def evaluate_single_task(task: dict, gt_data_dir: str, result_dir: str, mo
             success_step_count = i
             break
         include_flag = action.get('visual_evaluation_flag', False)
-        if include_flag and i in screenshot_map:
-            screenshot_paths_to_eval.append(screenshot_map[i])
+        if include_flag and (i + 1) in screenshot_map:
+            screenshot_paths_to_eval.append(screenshot_map[i + 1])
 
     mllm_scores, dino_scores, ocr_scores, mllm_responses, ocr_texts = visual_scorer.calculate_all_scores(
         str(data_task_dir), screenshot_paths_to_eval
