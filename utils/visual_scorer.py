@@ -177,7 +177,12 @@ class VisualScorer:
         checkpoint_paths = []
         for i, screenshot_path in enumerate(screenshot_paths):
             print(data_path, screenshot_path)
-            checkpoint_path = Path(data_path) / "checkpoints" / f"step_{i}.png"
+            # Use the evalpoint filename (e.g. "7.png") to find the matching
+            # checkpoint (e.g. "step_7.png"), rather than the list index `i`.
+            # screenshot_paths is filtered by visual_evaluation_flag, so its
+            # indices may differ from the original step numbers.
+            step_num = Path(screenshot_path).stem
+            checkpoint_path = Path(data_path) / "checkpoints" / f"step_{step_num}.png"
             if not checkpoint_path.exists():
                 raise Exception(f"Checkpoint image missing: {checkpoint_path}")
             checkpoint_paths.append(checkpoint_path)
