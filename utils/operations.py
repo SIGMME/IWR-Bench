@@ -146,7 +146,7 @@ Only return the index and text in the specified format, no other text."""
             idx, text = result
             return await self._execute_type(idx, text)
 
-        print(f"llm cann't findtry vision type: {description}")
+        print(f"llm can't find, try vision type: {description}")
         result = await self._try_vision_type(description)
         if result:
             idx, text = result
