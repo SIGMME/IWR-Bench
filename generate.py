@@ -5,7 +5,6 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dotenv import load_dotenv
 
-import os
 from utils import core as utils
 
 load_dotenv()
